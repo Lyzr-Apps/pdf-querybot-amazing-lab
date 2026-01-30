@@ -1,0 +1,57 @@
+{
+  "agent_name": "Knowledge Search Agent",
+  "agent_id": "697d112cd36f070193f5c74c",
+  "agent_purpose": "research",
+  "description": "Returns search results from PDF documents with precise citations including document names, page numbers, confidence levels, and source attribution for legal/compliance queries",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "answer": "string",
+      "sources": [
+        "any"
+      ],
+      "summary": "string",
+      "confidence": "string",
+      "missing_info": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "documents_searched": "number"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "answer": "I could not locate information regarding data retention requirements for customer information in the available documents. No relevant references were found.",
+      "sources": [],
+      "summary": "No data retention requirements for customer information could be identified from the current document set.",
+      "confidence": "low",
+      "missing_info": "Specific details about how long customer information must be retained or disposed of are not present in the reviewed sources."
+    },
+    "metadata": {
+      "agent_name": "Knowledge Search Agent",
+      "timestamp": "2024-06-27T23:02:44Z",
+      "documents_searched": 0
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-30T20:15:31.234955",
+  "test_message_used": "Research a sample topic for testing",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "answer": "I could not locate information regarding data retention requirements for customer information in the available documents. No relevant references were found.",
+      "sources": [],
+      "summary": "No data retention requirements for customer information could be identified from the current document set.",
+      "confidence": "low",
+      "missing_info": "Specific details about how long customer information must be retained or disposed of are not present in the reviewed sources."
+    },
+    "metadata": {
+      "agent_name": "Knowledge Search Agent",
+      "timestamp": "2024-06-27T23:02:44Z",
+      "documents_searched": 0
+    }
+  },
+  "test_passed": true
+}

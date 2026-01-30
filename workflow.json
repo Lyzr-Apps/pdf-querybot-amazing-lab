@@ -1,0 +1,83 @@
+{
+  "workflow_name": "Knowledge Search Agent Application",
+  "workflow_type": "single_agent_with_kb",
+  "nodes": [
+    {
+      "id": "user_input",
+      "type": "Input",
+      "label": "User Query",
+      "nodeCategory": "input",
+      "position": {
+        "x": 100,
+        "y": 200
+      }
+    },
+    {
+      "id": "knowledge_search_agent",
+      "type": "Agent",
+      "label": "Knowledge Search Agent",
+      "nodeCategory": "agent",
+      "agent_id": "697d112cd36f070193f5c74c",
+      "position": {
+        "x": 400,
+        "y": 200
+      }
+    },
+    {
+      "id": "response_output",
+      "type": "Output",
+      "label": "Search Results",
+      "nodeCategory": "end",
+      "position": {
+        "x": 700,
+        "y": 200
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "user_input",
+      "target": "knowledge_search_agent"
+    },
+    {
+      "source": "knowledge_search_agent",
+      "target": "response_output"
+    }
+  ],
+  "agents": [
+    {
+      "agent_id": "697d112cd36f070193f5c74c",
+      "name": "Knowledge Search Agent",
+      "description": "Searches uploaded PDF documents to answer user queries accurately, provides source citations with page numbers, and generates multi-document summaries when requested. Specializes in legal/compliance content requiring precise, traceable information.",
+      "type": "single",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "has_knowledge_base": true,
+      "rag_id": "697d1111fd1daac38e53c17b",
+      "rag_name": "legalcompliancedocumentskbb0xi",
+      "knowledge_base_name": "Legal Compliance Documents KB",
+      "response_schema_file": "response_schemas/knowledge_search_agent_response.json"
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "697d1111fd1daac38e53c17b",
+      "name": "Legal Compliance Documents KB",
+      "collection_name": "legalcompliancedocumentskbb0xi",
+      "description": "Knowledge base for storing and searching user-uploaded PDF documents with focus on legal and compliance content"
+    }
+  ],
+  "metadata": {
+    "created_at": "2026-01-30T00:00:00Z",
+    "pattern": "single_agent_with_knowledge_base",
+    "purpose": "Perplexity-style knowledge search across PDF documents with source citations",
+    "key_features": [
+      "Answer queries with source citations and page numbers",
+      "Multi-document summaries",
+      "Traceable information retrieval for legal/compliance documents",
+      "Conversation context maintenance"
+    ]
+  }
+}
